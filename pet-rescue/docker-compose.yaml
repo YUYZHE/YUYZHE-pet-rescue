@@ -1,0 +1,55 @@
+version: "3.9"
+
+# 本文件用于本地开发初始化基础依赖:
+# - MySQL: 主业务数据库（首次启动会自动执行 ./src/main/resources/db/init/*.sql）
+# - Redis: 缓存与会话/消息辅助存储
+# - MinIO: 对象存储（宠物图片、视频、回访素材等）
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: pet_rescue_mysql
+    environment:
+      # root 账号仅用于本地开发环境
+      MYSQL_ROOT_PASSWORD: root
+      # 应用默认业务库与账号
+      MYSQL_DATABASE: pet_rescue
+      MYSQL_USER: pet_rescue
+      MYSQL_PASSWORD: pet_rescue
+    ports:
+      # host:container
+      - "3306:3306"
+    volumes:
+      # 首次初始化脚本目录（仅在空数据目录首次启动时自动执行）
+      - ./src/main/resources/db/init:/docker-entrypoint-initdb.d
+      # 持久化数据库数据，避免容器重建后数据丢失
+      - mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+
+  redis:
+    image: redis:7
+    container_name: pet_rescue_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      # 持久化 Redis 数据（开发阶段可按需移除）
+      - redis_data:/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: pet_rescue_minio
+    environment:
+      # 本地开发默认账号，生产环境必须改为安全值
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    # 9000: S3 API; 9001: MinIO Console
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  mysql_data:
+  redis_data:
+  minio_data:

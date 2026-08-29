@@ -1,0 +1,78 @@
+# ===== 本地数据 / 生成物 =====
+# MinIO 本地存储数据
+/minio/
+
+# 毕设文档资料（不纳入代码仓库）
+/论文资料/
+/output/
+
+# ===== 后端 (pet-rescue, Maven / Spring Boot) =====
+pet-rescue/target/
+pet-rescue/HELP.md
+pet-rescue/.mvn/wrapper/maven-wrapper.jar
+!pet-rescue/**/src/main/**/target/
+!pet-rescue/**/src/test/**/target/
+
+# 后端敏感配置（含数据库/阿里云/MinIO 密钥），仅保留 application.yaml.example 模板
+pet-rescue/src/main/resources/application.yaml
+pet-rescue/src/main/resources/application-*.yaml
+pet-rescue/src/main/resources/application-*.yml
+!pet-rescue/src/main/resources/application.yaml.example
+
+# 本地数据库备份 / 临时文档
+pet-rescue/backups/
+pet-rescue/docs/
+
+# ===== 前端 (admin / mb / platform, Vite + Vue) =====
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+*.tsbuildinfo
+.eslintcache
+*.timestamp-*-*.mjs
+
+# 前端 Cypress / Vitest
+**/cypress/videos/
+**/cypress/screenshots/
+**/__screenshots__/
+
+# ===== 日志 =====
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== 编辑器 / IDE =====
+.vscode/
+.idea/
+*.iws
+*.iml
+*.ipr
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# STS / Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/

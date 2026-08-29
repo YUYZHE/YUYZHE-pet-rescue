@@ -1,0 +1,141 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: pet-rescue
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:1}
+      password: ${REDIS_PASSWORD:}
+      timeout: 10s
+      lettuce:
+        pool:
+          max-active: 200
+          max-wait: -1ms
+          max-idle: 10
+          min-idle: 0
+  mvc:
+    static-path-pattern: /**
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:pet-rescue}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:changeme}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000
+      cache-null-values: true
+      use-key-prefix: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+logging:
+  level:
+    root: INFO
+    com.yu.petrescue: DEBUG
+    org.springframework.cache.interceptor: TRACE
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+pet-rescue:
+  websocket:
+    allowed-origins:
+      - http://localhost:5173
+      - http://localhost:5174
+      - http://localhost:5175
+  auth:
+    captcha-enabled: ${PET_RESCUE_CAPTCHA_ENABLED:true}
+    code-debug-enabled: ${PET_RESCUE_AUTH_CODE_DEBUG:true}
+    code-ttl-seconds: 300
+    code-send-interval-seconds: 60
+    code-max-fail-times: 5
+    refresh-token-ttl-seconds: 2592000
+
+aliyun:
+  captcha:
+    scene-id: ${ALIYUN_CAPTCHA_SCENE_ID:}
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 7200
+  active-timeout: -1
+  token-style: uuid
+  is-read-cookie: false
+  is-read-header: true
+  is-read-body: false
+  is-concurrent: false
+  is-share: false
+  is-log: false
+
+security:
+  auth:
+    permit-all: true
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:changeme}
+  bucket-name: app-files            # 单桶名称
+  presigned-expiry: 3600            # 预签名URL有效期（秒）
+
+  # 各模块允许的文件类型（MIME 类型，逗号分隔）
+  allowed-types:
+    avatar: image/jpeg,image/png,image/gif,image/webp
+    "animal/images": image/jpeg,image/png,image/webp,image/avif
+    "banner/images": image/jpeg,image/png,image/webp,image/gif
+    "chat/images": image/jpeg,image/png,image/webp
+    contract: application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    invoice: application/pdf,image/jpeg,image/png
+    "chat/files": application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/jpeg,image/png
+    "organization/proofs": application/pdf,image/jpeg,image/png,image/webp,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    "animal/videos": video/mp4,video/webm,video/quicktime
+    "chat/videos": video/mp4,video/webm,video/quicktime
+    video: video/mp4,video/webm,video/x-msvideo
+    audio: audio/mpeg,audio/wav,audio/ogg
+
+  # 各模块文件大小限制（MB）
+  # 注意：key 必须和枚举的 folder 完全一致
+  size-limit-mb:
+    avatar: 5
+    "animal/images": 10
+    "banner/images": 10
+    "chat/images": 10
+    contract: 50
+    invoice: 20
+    "chat/files": 20
+    "organization/proofs": 20
+    "animal/videos": 500
+    "chat/videos": 100
+    video: 500
+    audio: 50

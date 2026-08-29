@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yu.petrescue.organization.mapper.OrganizationMapper">
+
+    <!--
+      救助机构信息 Mapper XML
+      说明：MyBatis-Plus 已覆盖基础 CRUD，如需复杂查询可在此补充自定义 SQL。
+    -->
+
+    <resultMap id="BaseResultMap" type="com.yu.petrescue.organization.entity.OrganizationEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+        <result column="license_code" property="licenseCode"/>
+        <result column="contact_name" property="contactName"/>
+        <result column="contact_phone" property="contactPhone"/>
+        <result column="contact_email" property="contactEmail"/>
+        <result column="province" property="province"/>
+        <result column="city" property="city"/>
+        <result column="address" property="address"/>
+        <result column="introduction" property="introduction"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        name,
+        type,
+        license_code,
+        contact_name,
+        contact_phone,
+        contact_email,
+        province,
+        city,
+        address,
+        introduction,
+        status,
+        created_at,
+        updated_at,
+        is_deleted
+    </sql>
+
+</mapper>

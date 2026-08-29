@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yu.petrescue.recommendation.mapper.RecommendationResultMapper">
+
+    <!--
+      推荐结果缓存 Mapper XML
+      说明：MyBatis-Plus 已覆盖基础 CRUD，如需复杂查询可在此补充自定义 SQL。
+    -->
+
+    <resultMap id="BaseResultMap" type="com.yu.petrescue.recommendation.entity.RecommendationResultEntity">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="animal_id" property="animalId"/>
+        <result column="score" property="score"/>
+        <result column="algorithm_version" property="algorithmVersion"/>
+        <result column="computed_at" property="computedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        user_id,
+        animal_id,
+        score,
+        algorithm_version,
+        computed_at
+    </sql>
+
+</mapper>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yu.petrescue.chat.mapper.ChatMessageMapper">
+
+    <!--
+      聊天消息 Mapper XML
+      说明：MyBatis-Plus 已覆盖基础 CRUD，如需复杂查询可在此补充自定义 SQL。
+    -->
+
+    <resultMap id="BaseResultMap" type="com.yu.petrescue.chat.entity.ChatMessageEntity">
+        <id column="id" property="id"/>
+        <result column="session_id" property="sessionId"/>
+        <result column="sender_id" property="senderId"/>
+        <result column="content" property="content"/>
+        <result column="content_type" property="contentType"/>
+        <result column="send_at" property="sendAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        session_id,
+        sender_id,
+        content,
+        content_type,
+        send_at
+    </sql>
+
+</mapper>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yu.petrescue.donation.mapper.DonationCampaignMapper">
+
+    <!--
+      捐赠项目 Mapper XML
+      说明：MyBatis-Plus 已覆盖基础 CRUD，如需复杂查询可在此补充自定义 SQL。
+    -->
+
+    <resultMap id="BaseResultMap" type="com.yu.petrescue.donation.entity.DonationCampaignEntity">
+        <id column="id" property="id"/>
+        <result column="organization_id" property="organizationId"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="content_html" property="contentHtml"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="campaign_type" property="campaignType"/>
+        <result column="start_at" property="startAt"/>
+        <result column="end_at" property="endAt"/>
+        <result column="target_amount" property="targetAmount"/>
+        <result column="raised_amount" property="raisedAmount"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,
+        organization_id,
+        title,
+        description,
+        content_html,
+        cover_image,
+        campaign_type,
+        start_at,
+        end_at,
+        target_amount,
+        raised_amount,
+        status,
+        created_at,
+        updated_at
+    </sql>
+
+</mapper>
