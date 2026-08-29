@@ -156,7 +156,6 @@
 ```
 poj/
 ├── .gitignore                 # 统一忽略：生成物、本地数据、密钥、毕设资料
-├── AGENTS.md                  # 仓库协作规范
 ├── pet-rescue/                # 后端 Spring Boot 服务
 │   ├── pom.xml
 │   ├── mvnw / mvnw.cmd         # Maven Wrapper
@@ -328,8 +327,6 @@ cd pet-rescue-platform && npm run build
 ---
 
 ## 开发约定
-
-摘自 [`AGENTS.md`](./AGENTS.md)：
 
 - **缩进**：Java 四空格；Vue / TypeScript 两空格。
 - **Java 命名**：包名小写；类名 PascalCase，按职责加后缀 `Controller` / `Service` / `Entity` / `Req` / `Resp`；代码归属所在领域模块，`common` 仅放共享能力。
